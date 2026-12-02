@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GV-HRMS | Employee Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-logo">G</span><span><b>GV-HRMS</b><small>Enterprise HR Management</small></span></a>
+    <nav class="nav">
+      <a href="#dashboard" class="nav-link active" data-module="dashboard"><span>▦</span> Dashboard</a>
+      <a href="#employees" class="nav-link" data-module="employees"><span>♙</span> Employees</a>
+      <a href="#attendance" class="nav-link" data-module="attendance"><span>◷</span> Attendance</a>
+      <a href="#payroll" class="nav-link" data-module="payroll"><span>▤</span> Payroll</a>
+      <a href="#departments" class="nav-link" data-module="departments"><span>▧</span> Departments</a>
+      <a href="#performance" class="nav-link" data-module="performance"><span>⌁</span> Performance</a>
+      <a href="#recruitment" class="nav-link" data-module="recruitment"><span>♧</span> Recruitment</a>
+      <a href="#benefits" class="nav-link" data-module="benefits"><span>♔</span> Benefits</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="side-note"><span class="note-glow">✦</span><b>People are your power.</b><p>One place to keep your team connected and thriving.</p></div>
+      <div class="profile"><div class="avatar admin">AM</div><div><b>Alex Morgan</b><small>HR Administrator</small></div><span class="more">•••</span></div>
+    </div>
+  </aside>
+
+  <main class="main-content" id="overview">
+    <header class="topbar">
+      <div class="crumb">Workspace <span>/</span> <b>Dashboard</b></div>
+      <div class="top-actions"><span id="today"></span><button class="top-icon" aria-label="Messages">▢</button><div class="avatar admin small">AM</div><button class="top-icon bell" aria-label="Notifications">♧<i></i></button></div>
+    </header>
+
+    <section class="welcome">
+      <div><p class="eyebrow">TUESDAY, YOUR TEAM AT A GLANCE</p><h1>Welcome back, Alex <span>✦</span></h1><p>Here’s what’s happening across your organisation today.</p></div>
+      <button class="primary-btn" id="addEmployeeBtn">＋ Add employee</button>
+    </section>
+
+    <div class="dashboard-grid">
+      <section class="directory-panel glass-panel" id="employees">
+        <div class="panel-head"><div><h2>Employee Directory</h2><p>Meet the people moving your business forward</p></div><button class="more-btn" aria-label="More options">•••</button></div>
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search employees, roles or departments..."></label>
+          <select id="statusFilter" class="status-filter" aria-label="Filter by status"><option value="All">All status</option><option>Active</option><option>On Leave</option><option>Inactive</option></select>
+          <button class="view-btn selected" aria-label="Grid view">▦</button>
+          <button class="view-btn" id="exportBtn" title="Export CSV">⇩</button>
+        </div>
+        <div class="department-row"><span class="filter-caption">DEPARTMENTS</span><div id="departmentFilters" class="filter-tags"></div></div>
+        <div id="employeeTable" class="employee-grid"></div>
+        <div class="empty-state" id="emptyState" hidden><span>⌕</span><b>No employees found</b><p>Try changing your search or filters.</p></div>
+        <div class="directory-footer"><span id="resultCount">Showing 0 employees</span><span>Updated just now <i class="live-dot"></i></span></div>
+      </section>
+
+      <aside class="right-column">
+        <section class="stats-panel glass-panel">
+          <div class="panel-head"><div><h2>Key HR stats</h2><p>Live workforce overview</p></div><span class="live-label"><i></i> LIVE</span></div>
+          <div class="stat-row"><span class="stat-icon cyan">♙</span><div><small>Total Employees</small><strong id="totalKpi">0</strong></div><span class="stat-trend">↗</span></div>
+          <div class="stat-row"><span class="stat-icon violet">▣</span><div><small>Active Employees</small><strong id="activeKpi">0</strong></div><span class="stat-trend">↗</span></div>
+          <div class="stat-row"><span class="stat-icon pink">◷</span><div><small>On Leave</small><strong id="leaveKpi">0</strong></div><span class="stat-trend">•</span></div>
+          <div class="stat-row last"><span class="stat-icon blue">▦</span><div><small>Departments</small><strong id="departmentKpi">0</strong></div><span class="stat-trend">↗</span></div>
+        </section>
+
+        <section class="payroll-panel glass-panel" id="payroll">
+          <div class="panel-head"><div><h2>Payroll Distribution</h2><p>Monthly compensation overview</p></div><button class="more-btn">•••</button></div>
+          <div class="payroll-content"><div class="donut"><div><strong>$398.0K</strong><small>Total payroll</small></div></div><div class="legend"><span><i class="c1"></i> Base salary <b>65%</b></span><span><i class="c2"></i> Bonuses <b>15%</b></span><span><i class="c3"></i> Benefits <b>12%</b></span><span><i class="c4"></i> Taxes <b>8%</b></span></div></div>
+          <div class="payroll-foot"><span>Monthly payroll</span><b>+8.4% <i>↗</i></b></div>
+        </section>
+
+        <section class="birthday-panel glass-panel">
+          <div class="panel-head"><div><h2>Upcoming Birthdays</h2><p>Celebrate your people</p></div><button class="more-btn">•••</button></div>
+          <div class="birthday"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt=""><div><b>Olivia Rhye</b><small>Product Designer</small></div><time>Dec 04</time></div>
+          <div class="birthday"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt=""><div><b>Phoenix Baker</b><small>Engineering Lead</small></div><time>Dec 09</time></div>
+          <div class="birthday"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt=""><div><b>Lana Steiner</b><small>HR Manager</small></div><time>Dec 15</time></div>
+        </section>
+      </aside>
+
+      <section class="attendance-panel glass-panel" id="attendance">
+        <div class="panel-head"><div><h2>Attendance Timeline</h2><p>Weekly attendance and check-in activity</p></div><div class="chart-key"><span><i class="key-cyan"></i> Check-ins</span><span><i class="key-blue"></i> Absences</span><span><i class="key-pink"></i> Late</span></div></div>
+        <div class="chart-wrap">
+          <div class="y-labels"><span>100</span><span>80</span><span>60</span><span>40</span><span>20</span><span>0</span></div>
+          <svg class="chart" viewBox="0 0 760 245" preserveAspectRatio="none" role="img" aria-label="Weekly attendance line chart">
+            <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#20e5e4" stop-opacity=".35"/><stop offset="100%" stop-color="#20e5e4" stop-opacity="0"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <g class="grid-lines"><path d="M0 12H760 M0 54H760 M0 96H760 M0 138H760 M0 180H760 M0 222H760"/></g>
+            <path class="area-fill" id="attendanceArea" d="M0 212 C35 168 58 120 115 113 S190 160 245 142 S310 94 365 106 S430 165 485 135 S550 20 605 37 S680 112 760 160 L760 222 L0 222Z"/>
+            <path class="line-main" id="attendanceLine" filter="url(#glow)" d="M0 212 C35 168 58 120 115 113 S190 160 245 142 S310 94 365 106 S430 165 485 135 S550 20 605 37 S680 112 760 160"/>
+            <g class="chart-points" id="attendancePoints"><circle cx="115" cy="113" r="5"/><circle cx="365" cy="106" r="5"/><circle cx="485" cy="135" r="5" class="pink-point"/><circle cx="605" cy="37" r="6"/></g>
+            <circle class="chart-live-dot" r="5"><animateMotion dur="7s" repeatCount="indefinite" rotate="auto" path="M0 212 C35 168 58 120 115 113 S190 160 245 142 S310 94 365 106 S430 165 485 135 S550 20 605 37 S680 112 760 160"/></circle>
+            <g class="chart-labels"><text x="90" y="94">Check-ins</text><text x="580" y="17">Peak</text></g>
+          </svg>
+        </div>
+        <div class="x-labels"><span>Mon 25</span><span>Tue 26</span><span>Wed 27</span><span>Thu 28</span><span>Fri 29</span><span>Sat 30</span><span>Sun 01</span></div>
+      </section>
+    </div>
+    <section id="moduleView" class="module-view" aria-live="polite"></section>
+    <footer>© 2026 GV-HRMS · Human resources, beautifully connected.</footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-header"><div><p class="eyebrow">EMPLOYEE RECORD</p><h2 id="modalTitle">Add employee</h2><p class="modal-subtitle">Fill in the details to add a team member.</p></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+  <form id="employeeForm"><input type="hidden" id="employeeId"><div class="form-grid">
+    <label>Full name<input id="name" required maxlength="70" placeholder="e.g. Jamie Wilson"></label>
+    <label>Email address<input id="email" type="email" required placeholder="jamie@company.com"></label>
+    <label>Job title<input id="role" required maxlength="70" placeholder="e.g. Product Designer"></label>
+    <label>Department<select id="department" required><option value="">Select department</option><option>Engineering</option><option>Design</option><option>Marketing</option><option>Human Resources</option><option>Finance</option><option>Operations</option></select></label>
+    <label>Status<select id="status" required><option>Active</option><option>On Leave</option><option>Inactive</option></select></label>
+    <label>Joining date<input id="joined" type="date" required></label>
+  </div><div class="modal-actions"><button type="button" class="cancel-btn" id="cancelModal">Cancel</button><button class="primary-btn" type="submit" id="saveBtn">Save employee</button></div></form>
+</section></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body></html>
